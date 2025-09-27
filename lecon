@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Apprenant B2 | Hôtellerie & Tourisme - Communiquer les Règles</title>
+    <style>
+        /* --- Importation des polices Google Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap');
+
+        /* --- Variables CSS pour une maintenance facile --- */
+        :root {
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --color-text: #333;
+            --color-primary: #005A8D; /* Un bleu sobre */
+            --color-background: #F8F9FA;
+            --color-card-bg: #FFFFFF;
+            --color-accent-light: #E7F3FF; /* Un bleu pastel très clair */
+            --color-border: #DEE2E6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+        }
+
+        /* --- Styles Généraux --- */
+        body {
+            font-family: var(--font-body);
+            line-height: 1.7;
+            color: var(--color-text);
+            background-color: var(--color-background);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* --- Typographie --- */
+        h1, h2, h3 {
+            font-family: var(--font-title);
+            color: var(--color-primary);
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--color-accent-light);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #444;
+            margin-bottom: 15px;
+        }
+        
+        .icon {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* --- Structure des Cartes d'Activité --- */
+        .step-card {
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* --- Éléments spécifiques --- */
+        .instruction {
+            background-color: var(--color-accent-light);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--color-primary);
+            font-weight: 600;
+        }
+
+        .response-area {
+            border: none;
+            border-bottom: 2px dotted #aaa;
+            width: 100%;
+            display: block;
+            margin: 15px 0;
+            padding: 5px 0;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            resize: vertical;
+            background-color: transparent;
+        }
+
+        textarea.response-area {
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 10px;
+            min-height: 100px;
+            background-color: #fdfdfd;
+        }
+        
+        textarea.response-area:focus {
+            outline: 2px solid var(--color-primary);
+            border-color: transparent;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .comparison-table th, .comparison-table td {
+            border: 1px solid var(--color-border);
+            padding: 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .comparison-table th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+        }
+
+        /* --- Indicateur de Saut de Page pour l'écran --- */
+        .page-break-indicator {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--color-border), transparent);
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .page-break-indicator::after {
+            content: 'Impression : Nouvelle Page';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-background);
+            padding: 0 10px;
+            font-size: 0.8rem;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        /* --- Styles pour l'impression (@media print) --- */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 2cm 1.5cm;
+            }
+
+            body {
+                background-color: #fff;
+                color: #000;
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            h1, h2, h3 {
+                color: #000 !important;
+            }
+
+            .step-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                margin-bottom: 0;
+                padding: 20px;
+                /* --- Gestion des sauts de page --- */
+                page-break-before: always; /* Chaque étape commence sur une nouvelle page */
+                page-break-inside: avoid;  /* Évite de couper une carte au milieu */
+            }
+            
+            .step-card:first-of-type {
+                page-break-before: auto; /* La première étape n'a pas besoin de saut de page avant */
+            }
+
+            .instruction {
+                background-color: #f0f0f0 !important;
+                border: 1px solid #ddd;
+                color: #000;
+            }
+
+            .response-area {
+                border-bottom: 1px dotted #333;
+                height: 2.5em; /* Laisse de la place pour écrire */
+                min-height: 0;
+            }
+            
+            textarea.response-area {
+                border: 1px solid #ccc;
+                min-height: 120px; /* Conserve une taille suffisante pour la tâche finale */
+            }
+            
+            .page-break-indicator {
+                display: none; /* Cache l'indicateur visuel à l'impression */
+            }
+            
+            .icon {
+               display: none; /* Cacher les icônes qui peuvent mal s'imprimer */
+            }
+        }
+        
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.6rem; }
+            .step-card { padding: 20px; }
+            .container { margin: 20px auto; padding: 15px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>Poser le Cadre : Communiquer les Règles avec Professionnalisme</h1>
+            <p class="subtitle">Fiche Apprenant B2 | Hôtellerie & Tourisme</p>
+        </header>
+
+        <p class="instruction" style="text-align: center; font-weight: normal;">
+            <strong>Objectif :</strong> À la fin de cette session, vous serez capable de formuler et de justifier les règles de votre établissement de manière claire, polie et professionnelle dans une communication écrite.
+        </p>
+
+        <!-- ÉTAPE 1 -->
+        <section class="step-card">
+            <h2><span class="icon">💡</span>Étape 1 : Mise en situation</h2>
+            <p>Avant de commencer, réfléchissez à votre propre expérience. Dans votre contexte professionnel, quelle est la règle la plus délicate à communiquer à vos clients ? Décrivez brièvement une situation et la difficulté rencontrée.</p>
+            <textarea class="response-area" placeholder="Décrivez votre expérience ici..."></textarea>
+        </section>
+
+        <hr class="page-break-indicator">
+
+        <!-- ÉTAPE 2 -->
+        <section class="step-card">
+            <h2><span class="icon">🎧</span>Étape 2 : Compréhension globale</h2>
+            <h3>Écoute 1 : Dialogue entre Marc et Chloé (Partie 1)</h3>
+            <p>Vous allez écouter le début d'une conversation entre deux gérants de locations saisonnières, Marc et Chloé. Ne vous concentrez pas sur les détails pour l'instant.</p>
+            <div class="instruction">
+                <strong>Consigne :</strong> Écoutez la première partie du dialogue. Quel est le problème spécifique que Marc a rencontré avec ses clients ?
+            </div>
+            <textarea class="response-area" placeholder="Notez le problème ici..."></textarea>
+        </section>
+
+        <hr class="page-break-indicator">
+
+        <!-- ÉTAPE 3 -->
+        <section class="step-card">
+            <h2><span class="icon">✍️</span>Étape 3 : Analyse de la communication</h2>
+            <h3>Écoute 2 : Dialogue entre Marc et Chloé (Intégralité)</h3>
+            <p>Écoutez à nouveau le dialogue en suivant le transcript. Repérez et recopiez les phrases précises utilisées par les gérants pour gérer les situations délicates.</p>
+            
+            <p><strong>A. La phrase exacte que Marc utilise pour formuler l'interdiction du shooting photo :</strong><br>
+            « ... les tournages à but commercial <input type="text" class="response-area" value="ne sont pas autorisés."> »</p>
+
+            <p><strong>B. L'expression que Marc utilise pour justifier cette interdiction en parlant de l'assurance :</strong><br>
+            « <input type="text" class="response-area" value="Étant donné que"> nos assurances habitation ne couvrent absolument pas les activités professionnelles... »</p>
+
+            <p><strong>C. L'expression que Chloé utilise pour justifier sa règle sur les départs tardifs :</strong><br>
+            « <input type="text" class="response-area" value="Étant donné que"> notre équipe de nettoyage intervient sur un planning très précis... »</p>
+        </section>
+        
+        <hr class="page-break-indicator">
+
+        <!-- ÉTAPE 4 -->
+        <section class="step-card">
+            <h2><span class="icon">💡</span>Étape 4 : Observez et déduisez</h2>
+            <p>Analysez les phrases que vous venez de relever pour comprendre la stratégie de communication professionnelle.</p>
+
+            <h3>1. Formuler une interdiction de manière impersonnelle</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Option A (directe)</th>
+                        <th>Option B (formelle)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>« Je n'autorise pas les tournages. »</td>
+                        <td>« Les tournages ne sont pas autorisés. »</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Laquelle de ces deux phrases...</p>
+            <ul>
+                <li>...est la plus impersonnelle ? Option <input type="text" class="response-area" style="width: 50px; display: inline-block;" value="B"></li>
+                <li>...met l'accent sur la règle et non sur la personne qui l'applique ? Option <input type="text" class="response-area" style="width: 50px; display: inline-block;" value="B"></li>
+                <li>...est la plus adaptée pour un règlement officiel ou un e-mail ? Option <input type="text" class="response-area" style="width: 50px; display: inline-block;" value="B"></li>
+            </ul>
+
+            <h3>2. Justifier une règle de manière factuelle</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Option A (standard)</th>
+                        <th>Option B (formelle)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>« ...parce que nos assurances ne couvrent pas... »</td>
+                        <td>« ...étant donné que nos assurances ne couvrent pas... »</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Répondez aux questions suivantes :</p>
+            <ul>
+                <li>Ces deux expressions introduisent-elles la cause ou la conséquence ? <input type="text" class="response-area" value="La cause"></li>
+                <li>Laquelle est la plus formelle et la plus adaptée à l'écrit professionnel ? <input type="text" class="response-area" value="Étant donné que"></li>
+                <li>Laquelle présente la raison comme un fait objectif et indiscutable ? <input type="text" class="response-area" value="Étant donné que"></li>
+            </ul>
+        </section>
+
+        <hr class="page-break-indicator">
+        
+        <!-- ÉTAPE 5 -->
+        <section class="step-card">
+            <h2><span class="icon">✍️</span>Étape 5 : Entraînement</h2>
+            <p>Appliquez ces structures à d'autres situations courantes en hôtellerie.</p>
+            
+            <h3>A. Formuler l'interdiction</h3>
+            <p>Transformez les phrases suivantes sur le modèle de l'Option B ("Les... ne sont pas...").</p>
+            <p><em>On n'accepte pas les animaux dans l'établissement.</em><br>
+            → Les animaux <input type="text" class="response-area" placeholder="ne sont pas acceptés dans l'établissement."></p>
+            <p><em>On ne permet pas la nourriture extérieure dans la salle du petit-déjeuner.</em><br>
+            → La nourriture extérieure <input type="text" class="response-area" placeholder="n'est pas permise dans la salle du petit-déjeuner."></p>
+            
+            <h3>B. Justifier la règle</h3>
+            <p>Reliez les deux idées en une seule phrase en utilisant "Étant donné que...".</p>
+            <p><em>Le petit-déjeuner est préparé avec des produits frais. Il doit être commandé la veille.</em><br>
+            → <input type="text" class="response-area" placeholder="Étant donné que le petit-déjeuner..."></p>
+            <p><em>Nous garantissons la tranquillité de tous nos clients. Le bruit est interdit dans les couloirs après 22h.</em><br>
+            → <input type="text" class="response-area" placeholder="Étant donné que nous garantissons..."></p>
+        </section>
+        
+        <hr class="page-break-indicator">
+
+        <!-- ÉTAPE 6 -->
+        <section class="step-card">
+            <h2><span class="icon">✍️</span>Étape 6 : Mise en pratique guidée</h2>
+            <p>Un client vous demande s'il peut laisser ses bagages à la réception toute la journée après son check-out. Vous ne proposez pas ce service.</p>
+            <div class="instruction">
+                <strong>Consigne :</strong> Rédigez une réponse brève (une seule phrase) qui combine les deux outils que vous venez de pratiquer pour refuser poliment et justifier votre règle (par exemple, pour des raisons de sécurité ou d'assurance).
+            </div>
+            <textarea class="response-area" placeholder="Rédigez votre réponse ici..."></textarea>
+        </section>
+        
+        <hr class="page-break-indicator">
+        
+        <!-- ÉTAPE 7 -->
+        <section class="step-card">
+            <h2><span class="icon">✍️</span>Étape 7 : À vous de jouer – Tâche finale</h2>
+            <p>Vous finalisez le modèle d'e-mail de bienvenue que vous envoyez à vos clients avant leur arrivée. Pour éviter les malentendus, vous décidez d'y ajouter un paragraphe clair et professionnel.</p>
+            <div class="instruction">
+                <strong>Consigne :</strong> Rédigez le paragraphe "Quelques règles pour un séjour harmonieux". Ce paragraphe doit communiquer les deux règles suivantes :
+                <ul>
+                    <li>L'interdiction d'organiser des fêtes ou des événements dans les chambres.</li>
+                    <li>L'impossibilité d'accepter un départ après 11h00 sans accord préalable.</li>
+                </ul>
+                Pour chaque règle, vous devez formuler l'interdiction avec la voix passive ("...ne sont pas autorisés/permis/acceptés") et en expliquer la raison en utilisant le connecteur "Étant donné que...".
+            </div>
+
+            <div style="border: 1px solid #eee; padding: 20px; border-radius: 8px; margin-top: 20px; background: #fcfcfc;">
+                <p><strong>Objet :</strong> Votre séjour à [Nom de votre établissement]</p>
+                <p>Chers clients,</p>
+                <p>[...]</p>
+                <p><strong>Quelques règles pour un séjour harmonieux :</strong></p>
+                <textarea class="response-area" style="min-height: 200px;" placeholder="Rédigez votre paragraphe ici..."></textarea>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
